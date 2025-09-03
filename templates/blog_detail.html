@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ post.title }} — Amarnath{% endblock %}
+{% block content %}
+<div class="container post-detail">
+  {% if post.image %}
+    <img src="{{ post.image.url }}" class="post-hero" alt="{{ post.title }}">
+  {% endif %}
+  <h1>{{ post.title }}</h1>
+  <p class="meta">{{ post.created_at|date:"F j, Y" }} • 8 min read</p>
+  <div class="post-content">
+    {{ post.content|linebreaks }}
+  </div>
+</div>
+{% endblock %}

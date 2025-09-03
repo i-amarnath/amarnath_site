@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Experience — Amarnath{% endblock %}
+{% block content %}
+<div class="container">
+  <h1>Professional Experience</h1>
+  <div class="timeline">
+    {% for e in experiences %}
+      <div class="timeline-item">
+        <div class="timeline-card card">
+          <h3>{{ e.role }}</h3>
+          <h4>{{ e.organization }}</h4>
+          <p class="meta">{{ e.location }} • {% if e.is_current %}- Present{% else %}{{ e.start_date }} - {{ e.end_date }}{% endif %}</p>
+          <p>{{ e.description }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}My Ventures — Amarnath{% endblock %}
+{% block content %}
+<div class="container">
+  <h1>My Ventures</h1>
+  <p class="lead">Explore the innovative ventures I've been part of.</p>
+  <div class="grid-ventures">
+    {% for v in ventures %}
+      <div class="card venture-card">
+        <h3>{{ v.name }}</h3>
+        <p>{{ v.short_description }}</p>
+        {% if v.logo %}
+          <img src="{{ v.logo.url }}" alt="{{ v.name }}" class="venture-logo"/>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

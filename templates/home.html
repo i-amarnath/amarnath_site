@@ -1,0 +1,345 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home — Amarnath Sivashankaran{% endblock %}
+{% block content %}
+
+<style>
+/* ============ Base & Layout ============ */
+:root {
+  --maxw: 1100px;
+  --rounded: 1rem;
+  --ring: rgba(0,0,0,0.08);
+  --gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.container {
+  width: min(100% - 2rem, var(--maxw));
+  margin-inline: auto;
+}
+
+section.container {
+  padding-block: clamp(2rem, 7vw, 4rem);
+}
+
+.center { text-align: center; }
+
+/* ============ Typography ============ */
+h1 {
+  font-size: clamp(1.6rem, 5.5vw, 3rem);
+  line-height: 1.1;
+  margin: 0 0 0.5rem 0;
+}
+h2 {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  margin: 0 0 1rem 0;
+}
+h3 {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  margin: 0.25rem 0 0.5rem 0;
+}
+p {
+  font-size: clamp(0.9rem, 1.6vw, 1rem);
+  line-height: 1.6;
+}
+
+/* ============ Buttons ============ */
+.btn {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #000;
+  text-decoration: none;
+  transition: all .2s ease;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.btn-primary { background: #000; color: #fff; }
+.btn-outline { background: #fff; color: #000; }
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+}
+
+/* ============ Hero ============ */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+  align-items: center;
+  text-align: center;
+}
+.hero-left { order: 2; }
+.hero-right { order: 1; display: flex; justify-content: center; }
+
+.profile-img {
+  width: clamp(120px, 40vw, 220px);
+  max-width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  border: 1px solid var(--ring);
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+
+/* Desktop hero layout */
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: 1.1fr 0.9fr;
+    text-align: left;
+  }
+  .hero-left { order: 1; }
+  .hero-right { order: 2; justify-content: flex-end; }
+  .hero-ctas { justify-content: flex-start; }
+}
+
+/* ============ About ============ */
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+  align-items: center;
+}
+.about-pic img {
+  width: 100%;
+  height: auto;
+  max-width: 480px;
+  border-radius: var(--rounded);
+  border: 1px solid var(--ring);
+}
+.about-text p {
+  max-width: 70ch;
+  margin-inline: auto;
+}
+@media (min-width: 768px) {
+  .about-inner { grid-template-columns: 1fr 1.2fr; }
+  .about-text p { margin-inline: 0; }
+}
+
+/* ============ Cards ============ */
+.card {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--ring);
+  border-radius: var(--rounded);
+  padding: 1rem;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+}
+
+.grid-posts, .grid-ventures {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 600px) {
+  .grid-posts, .grid-ventures {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 992px) {
+  .grid-posts, .grid-ventures {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.post-card .card-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: calc(var(--rounded) - 2px);
+  border: 1px solid var(--ring);
+  margin-bottom: 0.75rem;
+}
+.post-card .meta {
+  opacity: 0.7;
+  font-size: 0.85em;
+  margin: 0 0 0.25rem 0;
+}
+
+/* ============ Ventures ============ */
+.venture-logo {
+  width: clamp(56px, 15vw, 80px);
+  height: clamp(56px, 15vw, 80px);
+  border-radius: 12px;
+  border: 1px solid var(--ring);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.venture-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.venture-logo.placeholder {
+  background: #f5f5f5;
+  color: #000;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+/* ============ Contact ============ */
+.contact-links {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+@media (min-width: 900px) {
+  .contact-links { justify-content: flex-start; }
+}
+
+/* Accessibility: reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.venture-links {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+}
+
+.venture-links a {
+  padding: 0.3rem 0.6rem;
+  background: #f5f5f5;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: #333;
+  transition: background 0.2s ease;
+}
+
+.venture-links a:hover {
+  background: #ddd;
+}
+
+</style>
+
+<!-- HERO -->
+<section class="hero container">
+  <div class="hero-left">
+    <h1>Amarnath<br/>Sivashankaran</h1>
+    <h3 class="tagline">Entrepreneur & Innovator</h3>
+    <p class="hero-sub">
+      Building the future through strategic thinking, innovative technology solutions, and entrepreneurial ventures that create meaningful impact in the digital landscape.
+    </p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="{% url 'ventures' %}">View My Startups →</a>
+      <a class="btn btn-outline" href="{% url 'blog_list' %}">Read My Blog</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="{% static 'images/profile-placeholder.jpg' %}" alt="Profile" class="profile-img"/>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about container">
+  <h2 class="center">About Me</h2>
+  <div class="about-inner">
+    <div class="about-pic">
+      <img src="{% static 'images/about-placeholder.jpg' %}" alt="About image"/>
+    </div>
+    <div class="about-text">
+      <p>
+        I’m the founder of multiple startups most of which failed, for reasons ranging from the worst to the best. Each failure became a turning point, teaching me what not to do and showing me new ways to build better. Those lessons shaped me into who I am today: someone who loves creating, experimenting, and turning ideas into real products. I believe failure isn’t the end, it’s the raw material for building cool things. And that’s what I do: keep learning, keep building, and keep pushing towards the future.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- POSTS -->
+<section class="featured-posts container">
+  <h2>Latest Blog Posts</h2>
+  <div class="grid-posts">
+    {% for post in posts %}
+      <article class="card post-card">
+        {% if post.image %}
+          <img class="card-img" src="{{ post.image.url }}" alt="{{ post.title }}">
+        {% else %}
+          <img class="card-img" src="{% static 'images/blog-placeholder.jpg' %}" alt="">
+        {% endif %}
+        <div class="card-body">
+          <p class="meta">{{ post.created_at|date:"M d, Y" }} • 8 min read</p>
+          <h3>{{ post.title }}</h3>
+          <p class="excerpt">{{ post.excerpt }}</p>
+          <a class="btn btn-outline" href="{{ post.get_absolute_url }}">Read More →</a>
+        </div>
+      </article>
+    {% empty %}
+      <p>No posts yet.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- VENTURES -->
+<section class="ventures container">
+  <h2>Featured Ventures</h2>
+  <div class="grid-ventures">
+    {% for v in ventures %}
+      <div class="card venture-card">
+        <div class="venture-top">
+          <h3>{{ v.name }}</h3>
+        </div>
+                <div class="venture-actions">
+          {% if v.logo %}
+            <div class="venture-logo"><img src="{{ v.logo.url }}" alt="{{ v.name }}"></div>
+          {% else %}
+            <div class="venture-logo placeholder">Logo</div>
+          {% endif %}
+        </div>
+        <p class="venture-desc">{{ v.short_description }}</p>
+
+
+        <!-- NEW: Venture Links -->
+        <div class="venture-links">
+          {% if v.linkedin %}
+            <a href="{{ v.linkedin }}" target="_blank">LinkedIn</a>
+          {% endif %}
+          {% if v.instagram %}
+            <a href="{{ v.instagram }}" target="_blank">Instagram</a>
+          {% endif %}
+          {% if v.website %}
+            <a href="{{ v.website }}" target="_blank">Website</a>
+          {% endif %}
+        </div>
+      </div>
+    {% empty %}
+      <p>No ventures added yet.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-cta container">
+  <h2>Let's Connect</h2>
+  <p class="center">Ready to discuss opportunities, collaborations, or just want to connect? I'm always open to meaningful conversations about innovation and entrepreneurship.</p>
+  <div class="contact-links">
+    <a class="btn btn-primary" href="https://www.linkedin.com/in/amarnathsivashankaran/">LinkedIn</a>
+    <a class="btn btn-outline" href="https://www.instagram.com/amarnath_sivashankaran/">Instagram</a>
+    <a class="btn btn-outline" href="tel:+918248739046">Call Me</a>
+  </div>
+</section>
+
+{% endblock %}

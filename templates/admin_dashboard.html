@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container">
+  <h2>Admin Dashboard</h2>
+  <p><a href="{% url 'admin_amarnath_logout' %}">Logout</a></p>
+
+  <h3>Create Post</h3>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary" type="submit">Post</button>
+  </form>
+
+  <h3>Existing posts</h3>
+  <ul>
+    {% for p in posts %}
+      <li><a href="{{ p.get_absolute_url }}">{{ p.title }}</a> — {{ p.created_at }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
